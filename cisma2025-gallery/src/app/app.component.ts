@@ -42,8 +42,8 @@ export class AppComponent {
   constructor(private router: Router) {
     // Listen to route changes to determine if we're on home page
     this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: NavigationEnd) => {
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe((event) => {
         this.isHomePage = event.url === '/' || event.url === '';
       });
   }
