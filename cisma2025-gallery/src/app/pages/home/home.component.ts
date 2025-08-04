@@ -7,23 +7,21 @@ import { RouterModule } from '@angular/router';
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <!-- Hero Section -->
-      <div class="text-center py-12 lg:py-20">
-        <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-          CISMA 2025
-          <span class="block text-blue-600">Gallery</span>
-        </h1>
-        <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-          Discover stunning photography and visual art from CISMA 2025. 
-          Experience our mobile-optimized gallery with smooth interactions.
-        </p>
-        <button 
-          routerLink="/gallery" 
-          class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200">
-          Explore Gallery
-        </button>
-      </div>
+    <div class="bg-white">
+      <!-- About Section -->
+      <section class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+              About CISMA 2025
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              The world's premier industrial sewing machinery exhibition returns to Milan,
+              showcasing the latest innovations in textile manufacturing technology.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <!-- Features Grid -->
       <div class="grid md:grid-cols-3 gap-8 py-12">
