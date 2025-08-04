@@ -300,6 +300,11 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     img.src = 'https://via.placeholder.com/400x300/e5e7eb/9ca3af?text=Image+Not+Found';
   }
 
+  generateImageSrcSet(baseUrl: string): string {
+    const widths = [320, 640, 768, 1024, 1280];
+    return this.imageOptimizationService.generateSrcSet(baseUrl, widths);
+  }
+
   scrollToCategory(categoryId: string) {
     const element = document.getElementById('category-' + categoryId);
     if (element) {
