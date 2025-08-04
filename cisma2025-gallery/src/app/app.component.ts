@@ -44,12 +44,19 @@ export class AppComponent {
   title = 'cisma2025-gallery';
   isHomePage = true;
 
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private navigationService: NavigationService
+  ) {
     // Listen to route changes to determine if we're on home page
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
         this.isHomePage = event.url === '/' || event.url === '';
       });
+  }
+
+  navigateToSection(sectionId: string) {
+    this.navigationService.scrollToSection(sectionId);
   }
 }
