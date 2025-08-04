@@ -183,6 +183,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.isVideoLoaded = false;
   }
 
+  private detectMobileDevice() {
+    if (typeof window !== 'undefined') {
+      this.isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+                           window.innerWidth <= 768 ||
+                           'ontouchstart' in window;
+    }
+  }
+
   toggleMobileMenu() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
