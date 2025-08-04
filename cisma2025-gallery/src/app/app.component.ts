@@ -32,6 +32,9 @@ import { filter } from 'rxjs/operators';
       <main class="flex-1" [class.pt-0]="isHomePage">
         <router-outlet></router-outlet>
       </main>
+
+      <!-- Footer -->
+      <app-footer></app-footer>
     </div>
   `,
   styleUrls: ['./app.component.css']
