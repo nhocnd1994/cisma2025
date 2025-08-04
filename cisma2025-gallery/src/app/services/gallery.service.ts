@@ -8,7 +8,14 @@ export interface GalleryImage {
   full: string;
   width: number;
   height: number;
-  category?: string;
+  category: string;
+}
+
+export interface GalleryCategory {
+  id: string;
+  title: string;
+  description: string;
+  images: GalleryImage[];
 }
 
 @Injectable({
@@ -16,87 +23,187 @@ export interface GalleryImage {
 })
 export class GalleryService {
   private images: GalleryImage[] = [
+    // Event Highlights
     {
       id: 1,
-      title: 'Mountain Landscape',
-      description: 'Beautiful mountain vista with snow-capped peaks',
-      thumbnail: 'https://picsum.photos/400/300?random=1',
-      full: 'https://picsum.photos/1200/800?random=1',
+      title: 'CISMA 2025 Opening Ceremony',
+      description: 'Grand opening with industry leaders and innovators',
+      thumbnail: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'landscape'
+      category: 'event-highlights'
     },
     {
       id: 2,
-      title: 'Urban Architecture',
-      description: 'Modern cityscape with geometric patterns',
-      thumbnail: 'https://picsum.photos/400/300?random=2',
-      full: 'https://picsum.photos/1200/800?random=2',
+      title: 'Keynote Presentation',
+      description: 'Revolutionary technologies shaping the future of manufacturing',
+      thumbnail: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'architecture'
+      category: 'event-highlights'
     },
     {
       id: 3,
-      title: 'Ocean Waves',
-      description: 'Serene ocean waves at sunset',
-      thumbnail: 'https://picsum.photos/400/300?random=3',
-      full: 'https://picsum.photos/1200/800?random=3',
+      title: 'Innovation Showcase',
+      description: 'Latest industrial sewing machinery demonstrations',
+      thumbnail: 'https://images.unsplash.com/photo-1581093458791-9d42e0d5b1c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1581093458791-9d42e0d5b1c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'nature'
+      category: 'event-highlights'
     },
     {
       id: 4,
-      title: 'Forest Path',
-      description: 'Winding path through dense forest',
-      thumbnail: 'https://picsum.photos/400/300?random=4',
-      full: 'https://picsum.photos/1200/800?random=4',
+      title: 'Awards Ceremony',
+      description: 'Celebrating excellence in industrial innovation',
+      thumbnail: 'https://images.unsplash.com/photo-1464047736614-af63643285bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1464047736614-af63643285bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'nature'
+      category: 'event-highlights'
     },
+    
+    // Tour
     {
       id: 5,
-      title: 'City Lights',
-      description: 'Vibrant city lights at night',
-      thumbnail: 'https://picsum.photos/400/300?random=5',
-      full: 'https://picsum.photos/1200/800?random=5',
+      title: 'Exhibition Hall A',
+      description: 'State-of-the-art machinery displays',
+      thumbnail: 'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'urban'
+      category: 'tour'
     },
     {
       id: 6,
-      title: 'Desert Dunes',
-      description: 'Golden sand dunes in the desert',
-      thumbnail: 'https://picsum.photos/400/300?random=6',
-      full: 'https://picsum.photos/1200/800?random=6',
+      title: 'Interactive Demo Zone',
+      description: 'Hands-on experience with cutting-edge technology',
+      thumbnail: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'landscape'
+      category: 'tour'
     },
     {
       id: 7,
-      title: 'Vintage Car',
-      description: 'Classic automobile in perfect condition',
-      thumbnail: 'https://picsum.photos/400/300?random=7',
-      full: 'https://picsum.photos/1200/800?random=7',
+      title: 'Manufacturing Floor',
+      description: 'Live production demonstrations',
+      thumbnail: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'automotive'
+      category: 'tour'
     },
     {
       id: 8,
-      title: 'Flower Garden',
-      description: 'Colorful flowers in full bloom',
-      thumbnail: 'https://picsum.photos/400/300?random=8',
-      full: 'https://picsum.photos/1200/800?random=8',
+      title: 'Technology Pavilion',
+      description: 'Future of smart manufacturing',
+      thumbnail: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
       width: 1200,
       height: 800,
-      category: 'nature'
+      category: 'tour'
+    },
+    
+    // Dinner
+    {
+      id: 9,
+      title: 'Welcome Reception',
+      description: 'Elegant dinner at Milan\'s historic venue',
+      thumbnail: 'https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+      width: 1200,
+      height: 800,
+      category: 'dinner'
+    },
+    {
+      id: 10,
+      title: 'Gala Dinner',
+      description: 'Formal evening with industry leaders',
+      thumbnail: 'https://images.unsplash.com/photo-1414016642750-7fdd78dc33d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1414016642750-7fdd78dc33d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+      width: 1200,
+      height: 800,
+      category: 'dinner'
+    },
+    {
+      id: 11,
+      title: 'Italian Cuisine Experience',
+      description: 'Authentic local flavors and culinary excellence',
+      thumbnail: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+      width: 1200,
+      height: 800,
+      category: 'dinner'
+    },
+    
+    // Networking
+    {
+      id: 12,
+      title: 'Business Mixer',
+      description: 'Connecting industry professionals worldwide',
+      thumbnail: 'https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+      width: 1200,
+      height: 800,
+      category: 'networking'
+    },
+    {
+      id: 13,
+      title: 'Coffee Break Sessions',
+      description: 'Informal discussions and knowledge sharing',
+      thumbnail: 'https://images.unsplash.com/photo-1559329007-40df8ab75ef8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1559329007-40df8ab75ef8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+      width: 1200,
+      height: 800,
+      category: 'networking'
+    },
+    {
+      id: 14,
+      title: 'Partner Meetings',
+      description: 'Strategic partnerships and collaborations',
+      thumbnail: 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+      width: 1200,
+      height: 800,
+      category: 'networking'
+    },
+    {
+      id: 15,
+      title: 'Industry Forum',
+      description: 'Panel discussions and expert insights',
+      thumbnail: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+      full: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+      width: 1200,
+      height: 800,
+      category: 'networking'
     }
   ];
+
+  private categoryMap = {
+    'event-highlights': {
+      id: 'event-highlights',
+      title: 'Event Highlights',
+      description: 'Key moments and memorable experiences from CISMA 2025'
+    },
+    'tour': {
+      id: 'tour',
+      title: 'Tour',
+      description: 'Explore the exhibition halls and manufacturing demonstrations'
+    },
+    'dinner': {
+      id: 'dinner',
+      title: 'Dinner',
+      description: 'Elegant dining experiences and culinary celebrations'
+    },
+    'networking': {
+      id: 'networking',
+      title: 'Networking',
+      description: 'Connecting professionals and fostering industry relationships'
+    }
+  };
 
   constructor() { }
 
@@ -112,8 +219,14 @@ export class GalleryService {
     return this.images.filter(image => image.category === category);
   }
 
-  getCategories(): string[] {
-    const categories = this.images.map(image => image.category).filter(Boolean) as string[];
-    return [...new Set(categories)];
+  getCategories(): GalleryCategory[] {
+    return Object.keys(this.categoryMap).map(categoryId => ({
+      ...this.categoryMap[categoryId as keyof typeof this.categoryMap],
+      images: this.getImagesByCategory(categoryId)
+    }));
+  }
+
+  getCategoryInfo(categoryId: string) {
+    return this.categoryMap[categoryId as keyof typeof this.categoryMap];
   }
 }
