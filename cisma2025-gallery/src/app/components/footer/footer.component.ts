@@ -146,14 +146,18 @@ import { NavigationService } from '../../services/navigation.service';
   `,
   styleUrls: ['./footer.component.css']
 })
-export class FooterComponent {
+export class FooterComponent implements OnInit {
   showBackToTop = false;
 
-  constructor() {
+  constructor(private navigationService: NavigationService) {
     // Listen for scroll events to show/hide back to top button
     if (typeof window !== 'undefined') {
       window.addEventListener('scroll', this.handleScroll.bind(this));
     }
+  }
+
+  ngOnInit() {
+    // Initialize footer section
   }
 
   ngOnDestroy() {
