@@ -23,8 +23,8 @@ import { filter } from 'rxjs/operators';
               <a routerLink="/" class="hover:text-blue-600 transition-colors">CISMA 2025</a>
             </h1>
             <div class="flex space-x-8">
-              <a routerLink="/" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Home</a>
-              <a href="/#gallery" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Gallery</a>
+              <button (click)="navigateToSection('home')" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Home</button>
+              <button (click)="navigateToSection('gallery')" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Gallery</button>
             </div>
           </div>
         </div>
