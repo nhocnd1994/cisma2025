@@ -1,0 +1,368 @@
+/* Comprehensive Responsive Enhancements for CISMA 2025 Gallery */
+
+/* Progressive Image Loading */
+.progressive-loading {
+  filter: blur(5px);
+  transform: scale(1.05);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.progressive-loaded {
+  filter: blur(0);
+  transform: scale(1);
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  /* Increase touch targets */
+  button, .nav-tab, .gallery-item {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .gallery-item:hover {
+    transform: none !important;
+  }
+  
+  .gallery-item img {
+    transform: none !important;
+  }
+  
+  /* Enhance focus states for touch */
+  button:focus, .nav-tab:focus {
+    outline: 3px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+/* Ultra-wide screens (1920px+) */
+@media (min-width: 1920px) {
+  .max-w-7xl {
+    max-width: 100rem;
+  }
+  
+  .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  .text-4xl.md\\:text-5xl {
+    font-size: 4rem;
+  }
+}
+
+/* Large desktop screens (1440px - 1919px) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Standard desktop (1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet landscape (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .text-3xl.md\\:text-4xl {
+    font-size: 2.25rem;
+  }
+  
+  /* Navigation adjustments */
+  .nav-tab {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet portrait (640px - 767px) */
+@media (min-width: 640px) and (max-width: 767px) {
+  .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .text-xl {
+    font-size: 1.125rem;
+  }
+}
+
+/* Large mobile (480px - 639px) */
+@media (min-width: 480px) and (max-width: 639px) {
+  .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .text-3xl.md\\:text-4xl {
+    font-size: 1.875rem;
+  }
+  
+  .text-xl {
+    font-size: 1rem;
+  }
+  
+  /* Reduce padding on mobile */
+  section {
+    padding: 2rem 0;
+  }
+}
+
+/* Small mobile (320px - 479px) */
+@media (max-width: 479px) {
+  .grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .text-3xl.md\\:text-4xl {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  
+  .text-xl {
+    font-size: 0.875rem;
+  }
+  
+  /* Smaller padding for very small screens */
+  .px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  section {
+    padding: 1.5rem 0;
+  }
+  
+  /* Navigation adjustments */
+  .nav-tab {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Very small devices (below 320px) */
+@media (max-width: 319px) {
+  .px-4 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  
+  .text-3xl.md\\:text-4xl {
+    font-size: 1.25rem;
+  }
+  
+  .nav-tab {
+    padding: 0.375rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Landscape orientation optimizations */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Reduce header height on landscape mobile */
+  header.relative.w-full.h-screen {
+    height: 100vh;
+    min-height: 400px;
+  }
+  
+  /* Adjust section padding */
+  section {
+    padding: 1rem 0;
+  }
+  
+  /* Hide or minimize scroll indicator */
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+/* High-DPI/Retina displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Enhance image quality for high-DPI displays */
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Print styles */
+@media print {
+  /* Hide navigation and interactive elements */
+  .nav-tab, .back-to-top, .lightbox-modal, .mobile-menu {
+    display: none !important;
+  }
+  
+  /* Optimize layout for print */
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .gallery-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  /* High contrast for print */
+  body {
+    color: black !important;
+    background: white !important;
+  }
+}
+
+/* Dark mode preferences */
+@media (prefers-color-scheme: dark) {
+  /* Adjust for dark mode if implemented */
+  .bg-gray-50 {
+    background-color: #1f2937;
+  }
+  
+  .bg-white {
+    background-color: #374151;
+  }
+  
+  .text-gray-900 {
+    color: #f9fafb;
+  }
+  
+  .text-gray-600 {
+    color: #d1d5db;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable all animations and transitions */
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Remove transforms */
+  .gallery-item:hover,
+  .gallery-item img {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  /* Enhance contrast for accessibility */
+  .nav-tab {
+    border: 2px solid currentColor;
+  }
+  
+  .gallery-item {
+    border: 1px solid currentColor;
+  }
+  
+  button {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Performance optimizations */
+.gallery-item, .nav-tab, video {
+  will-change: transform;
+}
+
+/* Remove will-change after animations */
+.gallery-item.animate-complete,
+.nav-tab.animate-complete {
+  will-change: auto;
+}
+
+/* Container queries for future support */
+@container (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Flexible image containers */
+.image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-container::before {
+  content: '';
+  display: block;
+  padding-top: 75%; /* 4:3 aspect ratio */
+}
+
+.image-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Smooth scrolling enhancements */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Account for sticky navigation */
+}
+
+/* Focus management for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Loading states */
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Error states */
+.error-state {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #dc2626;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+/* Success states */
+.success-state {
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #16a34a;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
