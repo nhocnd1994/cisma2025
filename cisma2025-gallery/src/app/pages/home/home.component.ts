@@ -121,9 +121,11 @@ import { ImageOptimizationService } from '../../services/image-optimization.serv
                     <div class="absolute inset-0 bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 animate-pulse"></div>
                     
                     <!-- Image -->
-                    <img 
-                      [src]="image.thumbnail" 
+                    <img
+                      [src]="image.thumbnail"
                       [alt]="image.title"
+                      [srcset]="generateImageSrcSet(image.thumbnail)"
+                      sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       loading="lazy"
                       (load)="onImageLoad($event)"
