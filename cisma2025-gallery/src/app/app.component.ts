@@ -1,26 +1,34 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { HeaderComponent } from './components/header/header.component';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule],
+  imports: [RouterOutlet, CommonModule, HeaderComponent],
   template: `
     <div class="min-h-screen bg-gray-50">
-      <header class="bg-white shadow-sm border-b border-gray-200">
+      <!-- Show header with video banner only on home page -->
+      <app-header *ngIf="isHomePage"></app-header>
+
+      <!-- Simple navigation for other pages -->
+      <nav *ngIf="!isHomePage" class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex justify-between items-center h-16">
-            <h1 class="text-xl font-semibold text-gray-900">CISMA 2025 Gallery</h1>
-            <nav class="hidden md:flex space-x-8">
-              <a routerLink="/" class="text-gray-500 hover:text-gray-900 transition-colors">Home</a>
-              <a routerLink="/gallery" class="text-gray-500 hover:text-gray-900 transition-colors">Gallery</a>
-            </nav>
+            <h1 class="text-xl font-semibold text-gray-900">
+              <a routerLink="/" class="hover:text-blue-600 transition-colors">CISMA 2025</a>
+            </h1>
+            <div class="flex space-x-8">
+              <a routerLink="/" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Home</a>
+              <a routerLink="/gallery" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Gallery</a>
+            </div>
           </div>
         </div>
-      </header>
-      
-      <main class="flex-1">
+      </nav>
+
+      <main class="flex-1" [class.pt-0]="isHomePage">
         <router-outlet></router-outlet>
       </main>
     </div>
