@@ -9,21 +9,29 @@ import { RouterModule } from '@angular/router';
   template: `
     <header class="relative w-full h-screen overflow-hidden">
       <!-- Video Background -->
-      <video 
-        #videoBanner
-        class="absolute top-0 left-0 w-full h-full object-cover z-0"
-        autoplay 
-        muted 
-        loop 
-        playsinline
-        preload="metadata"
-        (loadeddata)="onVideoLoaded()">
-        <!-- Using a sample video - in production you'd replace with actual CISMA video -->
-        <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
-        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
-        <!-- Fallback image -->
-        <img src="https://picsum.photos/1920/1080?random=machinery" alt="CISMA 2025 Exhibition" class="w-full h-full object-cover">
-      </video>
+      <div class="absolute top-0 left-0 w-full h-full z-0 bg-cover bg-center bg-industrial-bg">
+        <video
+          #videoBanner
+          class="w-full h-full object-cover"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          (loadeddata)="onVideoLoaded()"
+          (error)="onVideoError()">
+          <!-- Using sample videos - replace with actual CISMA machinery videos -->
+          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+          <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4" type="video/mp4">
+        </video>
+
+        <!-- Fallback background image when video fails -->
+        <div
+          *ngIf="!isVideoLoaded"
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style="background-image: url('https://images.unsplash.com/photo-1581093458791-9d42e0d5b1c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')">
+        </div>
+      </div>
 
       <!-- Dark Overlay for better text visibility -->
       <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30 z-10"></div>
