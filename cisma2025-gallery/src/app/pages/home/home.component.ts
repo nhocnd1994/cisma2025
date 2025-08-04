@@ -2,6 +2,8 @@ import { Component, OnInit, OnDestroy, ElementRef, ViewChildren, QueryList, Afte
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { GalleryService, GalleryCategory, GalleryImage } from '../../services/gallery.service';
+import { NavigationService } from '../../services/navigation.service';
+import { ImageOptimizationService } from '../../services/image-optimization.service';
 
 @Component({
   selector: 'app-home',
