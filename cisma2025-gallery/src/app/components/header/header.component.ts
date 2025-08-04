@@ -59,7 +59,7 @@ import { RouterModule } from '@angular/router';
           <!-- Mobile Menu -->
           <div class="md:hidden mt-4 space-y-2" [class.hidden]="!isMobileMenuOpen">
             <a routerLink="/" (click)="toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2">Home</a>
-            <a routerLink="/gallery" (click)="toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2">Gallery</a>
+            <a href="#gallery" (click)="toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2">Gallery</a>
           </div>
         </nav>
 
