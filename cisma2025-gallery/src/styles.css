@@ -1,6 +1,7 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
+@import './responsive-enhancements.css';
 
 /* Global styles for mobile-optimized gallery */
 
