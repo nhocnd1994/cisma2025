@@ -137,7 +137,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   isMobileMenuOpen = false;
   isVideoLoaded = false;
+  isMobileDevice = false;
   private activeSection$ = new Subscription();
+
+  // Video optimization properties
+  mobileVideoUrl = 'https://sample-videos.com/zip/10/mp4/SampleVideo_640x360_1mb.mp4';
+  desktopVideoUrl = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+  mobilePosterImage = 'https://images.unsplash.com/photo-1581093458791-9d42e0d5b1c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80';
 
   constructor(private navigationService: NavigationService) {}
 
