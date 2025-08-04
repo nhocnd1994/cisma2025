@@ -23,7 +23,7 @@ import { filter } from 'rxjs/operators';
             </h1>
             <div class="flex space-x-8">
               <a routerLink="/" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Home</a>
-              <a routerLink="/gallery" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Gallery</a>
+              <a href="/#gallery" class="text-gray-500 hover:text-gray-900 transition-colors font-medium">Gallery</a>
             </div>
           </div>
         </div>
