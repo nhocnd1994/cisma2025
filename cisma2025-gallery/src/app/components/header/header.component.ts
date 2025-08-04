@@ -61,8 +61,9 @@ import { Subscription } from 'rxjs';
           
           <!-- Mobile Menu -->
           <div class="md:hidden mt-4 space-y-2" [class.hidden]="!isMobileMenuOpen">
-            <a routerLink="/" (click)="toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2">Home</a>
-            <a href="#gallery" (click)="toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2">Gallery</a>
+            <button (click)="navigateToSection('home'); toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2 w-full text-left">Home</button>
+            <button (click)="navigateToSection('about'); toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2 w-full text-left">About</button>
+            <button (click)="navigateToSection('gallery'); toggleMobileMenu()" class="block text-white/90 hover:text-white transition-colors duration-300 py-2 w-full text-left">Gallery</button>
           </div>
         </nav>
 
