@@ -148,6 +148,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   constructor(private navigationService: NavigationService) {}
 
   ngOnInit() {
+    // Detect mobile device
+    this.detectMobileDevice();
+
     // Start animations after component loads
     setTimeout(() => {
       this.startAnimations();
