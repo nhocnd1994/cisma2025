@@ -128,17 +128,31 @@ import { Subscription } from 'rxjs';
   `,
   styleUrls: ['./header.component.css']
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
   @ViewChild('videoBanner') videoBanner!: ElementRef<HTMLVideoElement>;
-  
+
   isMobileMenuOpen = false;
   isVideoLoaded = false;
+  private activeSection$ = new Subscription();
+
+  constructor(private navigationService: NavigationService) {}
 
   ngOnInit() {
     // Start animations after component loads
     setTimeout(() => {
       this.startAnimations();
     }, 500);
+
+    // Subscribe to active section changes
+    this.activeSection$ = this.navigationService.getActiveSection().subscribe(
+      section => {
+        // Could add visual indicators based on active section
+      }
+    );
+  }
+
+  ngOnDestroy() {
+    this.activeSection$.unsubscribe();
   }
 
   onVideoLoaded() {
