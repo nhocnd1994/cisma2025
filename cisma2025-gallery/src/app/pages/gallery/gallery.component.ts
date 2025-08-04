@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ElementRef, ViewChild, ViewChildren, QueryList, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { trigger, state, style, transition, animate } from '@angular/animations';
 import { GalleryService, GalleryCategory, GalleryImage } from '../../services/gallery.service';
 
 @Component({
@@ -171,7 +172,32 @@ import { GalleryService, GalleryCategory, GalleryImage } from '../../services/ga
   `,
   styleUrls: ['./gallery.component.css'],
   animations: [
-    // Define animations in the CSS file for better performance
+    trigger('lightboxAnimation', [
+      state('void', style({
+        opacity: 0,
+        transform: 'scale(0.8)'
+      })),
+      state('*', style({
+        opacity: 1,
+        transform: 'scale(1)'
+      })),
+      transition('void <=> *', [
+        animate('300ms ease-out')
+      ])
+    ]),
+    trigger('imageAnimation', [
+      state('void', style({
+        opacity: 0,
+        transform: 'scale(0.9)'
+      })),
+      state('*', style({
+        opacity: 1,
+        transform: 'scale(1)'
+      })),
+      transition('void <=> *', [
+        animate('400ms ease-out')
+      ])
+    ])
   ]
 })
 export class GalleryComponent implements OnInit, OnDestroy, AfterViewInit {

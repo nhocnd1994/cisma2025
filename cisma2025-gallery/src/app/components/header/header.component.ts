@@ -1,13 +1,12 @@
 import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 import { NavigationService } from '../../services/navigation.service';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule],
   template: `
     <header class="relative w-full h-screen overflow-hidden">
       <!-- Video Background -->
@@ -46,7 +45,7 @@ import { Subscription } from 'rxjs';
       <div class="relative z-20 flex flex-col h-full">
         <!-- Navigation Bar -->
         <nav class="w-full px-4 sm:px-6 lg:px-8 py-4 backdrop-blur-sm bg-black/20">
-          <div class="max-w-7xl mx-auto flex justify-between items-center">
+          <div class="w-full flex justify-between items-center">
             <div class="text-white font-bold text-xl">
               CISMA 2025
             </div>
@@ -73,7 +72,7 @@ import { Subscription } from 'rxjs';
 
         <!-- Hero Content -->
         <div class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-4xl mx-auto">
+          <div class="text-center w-full max-w-4xl mx-auto">
             <!-- Main Title with animations -->
             <h1 class="hero-title opacity-0 transform translate-y-8 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
               <span class="block">CISMA 2025</span>

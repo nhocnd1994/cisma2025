@@ -19,49 +19,95 @@ import { ImageOptimizationService } from '../../services/image-optimization.serv
               About CISMA 2025
             </h2>
             <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              The world's premier industrial sewing machinery exhibition returns to Milan, 
-              showcasing the latest innovations in textile manufacturing technology.
+            Cisma 2025 tại Thượng Hải (Trung Quốc)
+Khám phá tương lai của ngành dệt may tại CISMA 2025!
+Triển lãm Máy móc và Phụ kiện May Quốc tế Trung Quốc (CISMA) là hội chợ thương mại lớn nhất thế giới về máy móc và phụ kiện may. Vào tháng 9 năm 2025, hội chợ sẽ khai mạc tại Thượng Hải và là nơi hội tụ những cải tiến và công nghệ mới nhất trong ngành dệt may. CISMA là nơi lý tưởng để tìm hiểu về các xu hướng và phát triển mới nhất, thiết lập các mối quan hệ kinh doanh giá trị và được truyền cảm hứng từ những chuyên gia hàng đầu trong ngành.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- Features Grid -->
-      <section id="features" class="bg-gray-50 py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid md:grid-cols-3 gap-8">
-            <div class="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
+      <!-- Location & Map Section -->
+      <section id="location" class="w-full bg-gradient-to-br from-blue-50 to-indigo-100 py-16 lg:py-24 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+          <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'0.1\'%3E%3Ccircle cx=\'30\' cy=\'30\' r=\'2\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+        
+        <div class="relative z-10 flex flex-col lg:flex-row w-full min-h-[500px] max-w-7xl mx-auto">
+          <!-- Địa chỉ -->
+          <div class="w-full lg:w-1/2 flex flex-col justify-center p-8 lg:p-12">
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-white/20">
+              <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900">Địa điểm tổ chức</h2>
               </div>
-              <h3 class="text-lg font-semibold mb-2">High Quality Images</h3>
-              <p class="text-gray-600">Experience stunning visuals with optimized loading for mobile devices.</p>
+              
+              <div class="space-y-4">
+                <div class="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
+                  <h3 class="font-bold text-lg text-blue-900 mb-2">Shanghai New International Expo Center</h3>
+                  <div class="space-y-1 text-gray-700">
+                    <p>77 Xingyi Road</p>
+                    <p>Changning District</p>
+                    <p>Shanghai, China</p>
+                    <p class="text-sm text-gray-600">Postal Code: 200336</p>
+                  </div>
+                </div>
+                
+                <div class="bg-green-50 rounded-lg p-4 border-l-4 border-green-500">
+                  <h4 class="font-semibold text-green-900 mb-2">Thời gian diễn ra</h4>
+                  <p class="text-green-800 font-medium">24 - 27 Tháng 9, 2025</p>
+                  <p class="text-sm text-green-700">09:00 - 18:00 hàng ngày</p>
+                </div>
+                
+                <div class="bg-purple-50 rounded-lg p-4 border-l-4 border-purple-500">
+                  <h4 class="font-semibold text-purple-900 mb-2">Liên hệ</h4>
+                  <div class="space-y-1 text-purple-800">
+                    <p class="flex items-center">
+                      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                      </svg>
+                      +86 21 2890 6666
+                    </p>
+                    <p class="flex items-center">
+                      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                      </svg>
+                      info&#64;cisma2025.com
+                    </p>
+                  </div>
+                </div>
+                
+                <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
+                  Đăng ký tham dự
+                </button>
+              </div>
             </div>
-
-            <div class="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                </svg>
-              </div>
-              <h3 class="text-lg font-semibold mb-2">Mobile Optimized</h3>
-              <p class="text-gray-600">Designed with mobile-first approach for seamless touch interactions.</p>
-            </div>
-
-            <div class="text-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
-              <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </div>
-              <h3 class="text-lg font-semibold mb-2">Fast Performance</h3>
-              <p class="text-gray-600">Lightning-fast loading with modern web technologies and lazy loading.</p>
+          </div>
+          
+          <!-- Bản đồ -->
+          <div class="w-full lg:w-1/2 min-h-[500px] p-4">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden h-full">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3411.1234567890123!2d121.4567!3d31.2345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35b2a2a2a2a2a2a%3A0x2a2a2a2a2a2a2a2!2sShanghai+New+International+Expo+Center!5e0!3m2!1sen!2scn!4v1234567890"
+                class="w-full h-full min-h-[500px] border-0 rounded-2xl"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- Features Grid -->
+      
 
       <!-- Gallery Section -->
       <section id="gallery" class="bg-white py-16">
@@ -229,10 +275,10 @@ import { ImageOptimizationService } from '../../services/image-optimization.serv
 })
 export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   @ViewChildren('categorySection') categorySections!: QueryList<ElementRef>;
-  
+
   categories: GalleryCategory[] = [];
   activeCategory = '';
-  
+
   // Lightbox properties
   lightboxOpen = false;
   lightboxImages: GalleryImage[] = [];
@@ -243,7 +289,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
   // Intersection Observer for scroll animations
   private intersectionObserver?: IntersectionObserver;
   private categoryObserver?: IntersectionObserver;
-  
+
   // Touch handling for mobile swipe
   private touchStartX = 0;
   private touchEndX = 0;
@@ -253,7 +299,7 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     private navigationService: NavigationService,
     private imageOptimizationService: ImageOptimizationService,
     private elementRef: ElementRef
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.categories = this.galleryService.getCategories();

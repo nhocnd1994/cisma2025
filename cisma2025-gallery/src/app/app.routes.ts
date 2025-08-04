@@ -10,6 +10,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/gallery/gallery.component').then(m => m.GalleryComponent)
   },
   {
+    path: 'location',
+    loadComponent: () => import('./pages/location/location.component').then(m => m.LocationComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }
