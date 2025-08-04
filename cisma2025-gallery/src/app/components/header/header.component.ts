@@ -47,8 +47,9 @@ import { Subscription } from 'rxjs';
               CISMA 2025
             </div>
             <div class="hidden md:flex space-x-8">
-              <a routerLink="/" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">Home</a>
-              <a href="#gallery" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">Gallery</a>
+              <button (click)="navigateToSection('home')" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">Home</button>
+              <button (click)="navigateToSection('about')" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">About</button>
+              <button (click)="navigateToSection('gallery')" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">Gallery</button>
             </div>
             <!-- Mobile menu button -->
             <button class="md:hidden text-white" (click)="toggleMobileMenu()">
