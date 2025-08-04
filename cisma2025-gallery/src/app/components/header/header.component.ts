@@ -46,7 +46,7 @@ import { RouterModule } from '@angular/router';
             </div>
             <div class="hidden md:flex space-x-8">
               <a routerLink="/" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">Home</a>
-              <a routerLink="/gallery" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">Gallery</a>
+              <a href="#gallery" class="text-white/90 hover:text-white transition-colors duration-300 font-medium">Gallery</a>
             </div>
             <!-- Mobile menu button -->
             <button class="md:hidden text-white" (click)="toggleMobileMenu()">
