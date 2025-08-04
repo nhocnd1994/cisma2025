@@ -174,6 +174,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
 
+  navigateToSection(sectionId: string) {
+    this.navigationService.scrollToSection(sectionId);
+  }
+
   private startAnimations() {
     const animateElements = [
       { selector: '.hero-title', delay: 0 },
