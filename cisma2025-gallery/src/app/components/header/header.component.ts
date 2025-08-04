@@ -15,16 +15,20 @@ import { Subscription } from 'rxjs';
         <video
           #videoBanner
           class="w-full h-full object-cover"
-          autoplay
+          [autoplay]="!isMobileDevice"
           muted
           loop
           playsinline
-          preload="metadata"
+          [preload]="isMobileDevice ? 'none' : 'metadata'"
           (loadeddata)="onVideoLoaded()"
-          (error)="onVideoError()">
-          <!-- Using sample videos - replace with actual CISMA machinery videos -->
+          (error)="onVideoError()"
+          [poster]="mobilePosterImage">
+          <!-- Optimized videos for different devices -->
+          <source
+            [src]="isMobileDevice ? mobileVideoUrl : desktopVideoUrl"
+            type="video/mp4">
+          <!-- Fallback for very old browsers -->
           <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-          <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_2mb.mp4" type="video/mp4">
         </video>
 
         <!-- Fallback background image when video fails -->
