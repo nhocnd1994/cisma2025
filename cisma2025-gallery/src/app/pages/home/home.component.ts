@@ -264,6 +264,9 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
     this.setupIntersectionObserver();
     this.setupCategoryObserver();
     this.setupTouchHandlers();
+
+    // Setup touch gestures for section navigation
+    this.navigationService.setupTouchGestures(this.elementRef.nativeElement);
   }
 
   ngOnDestroy() {
