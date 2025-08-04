@@ -1,0 +1,331 @@
+/* Header Component Styles */
+
+/* Video Background Optimizations */
+video {
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Ensure video maintains aspect ratio on mobile */
+@media (max-aspect-ratio: 16/9) {
+  video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-aspect-ratio: 16/9) {
+  video {
+    width: auto;
+    height: 100%;
+  }
+}
+
+/* Header positioning */
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Enhanced text shadows for better readability */
+.hero-title,
+.hero-subtitle,
+.hero-details {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Smooth animations */
+.hero-title,
+.hero-subtitle,
+.hero-details,
+.hero-cta,
+.scroll-indicator {
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Title animations with stagger effect */
+.hero-title span {
+  display: inline-block;
+  animation: titleReveal 1.2s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.hero-title span:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.hero-title span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.hero-title span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes titleReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtitle fade-in animation */
+.hero-subtitle {
+  animation: fadeInUp 1s ease-out 0.8s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Details slide-in animation */
+.hero-details {
+  animation: slideInUp 0.8s ease-out 1.2s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CTA buttons animation */
+.hero-cta {
+  animation: bounceIn 0.8s ease-out 1.6s forwards;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scroll indicator animation */
+.scroll-indicator {
+  animation: fadeIn 1s ease-out 2s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Button hover effects */
+.hero-cta button {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.hero-cta button:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.hero-cta button:hover:before {
+  left: 100%;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  header {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-details {
+    margin-bottom: 2rem;
+  }
+
+  .hero-details > div {
+    flex-direction: column;
+    space-y: 1rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-cta button {
+    width: 100%;
+    padding: 1rem 2rem;
+  }
+
+  /* Adjust navigation for mobile */
+  nav {
+    padding: 1rem;
+  }
+
+  /* Video adjustments for mobile */
+  video {
+    object-position: center center;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  nav {
+    padding: 0.75rem;
+  }
+}
+
+/* Landscape mobile orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  header {
+    height: 100vh;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-details {
+    margin-bottom: 1rem;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+}
+
+/* High-resolution displays */
+@media (min-width: 1200px) {
+  .hero-title {
+    font-size: 5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+  }
+}
+
+/* Accessibility - Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title span,
+  .hero-subtitle,
+  .hero-details,
+  .hero-cta,
+  .scroll-indicator {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-cta button {
+    transition: none;
+  }
+
+  .scroll-indicator {
+    animation: none;
+  }
+}
+
+/* Navigation backdrop blur support */
+@supports (backdrop-filter: blur(10px)) {
+  nav {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(10px)) {
+  nav {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Loading state for video */
+video:not([data-loaded]) {
+  opacity: 0.5;
+}
+
+video[data-loaded] {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Enhanced gradient overlay for better text contrast */
+.absolute.inset-0 {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.6) 25%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.6) 75%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* Performance optimizations */
+.hero-title,
+.hero-subtitle,
+.hero-details,
+.hero-cta {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animations complete */
+.animation-complete {
+  will-change: auto;
+}
