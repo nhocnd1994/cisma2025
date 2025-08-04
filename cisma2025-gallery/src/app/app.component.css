@@ -1,0 +1,32 @@
+/* Mobile-first responsive navigation */
+@media (max-width: 768px) {
+  header nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e5e5e5;
+    padding: 1rem;
+    display: flex !important;
+    justify-content: space-around;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  header nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.875rem;
+    padding: 0.5rem;
+  }
+  
+  main {
+    padding-bottom: 5rem; /* Space for mobile navigation */
+  }
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
