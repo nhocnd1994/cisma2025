@@ -248,6 +248,8 @@ export class HomeComponent implements OnInit, OnDestroy, AfterViewInit {
 
   constructor(
     private galleryService: GalleryService,
+    private navigationService: NavigationService,
+    private imageOptimizationService: ImageOptimizationService,
     private elementRef: ElementRef
   ) {}
 
