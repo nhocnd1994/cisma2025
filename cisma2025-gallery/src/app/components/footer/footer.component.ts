@@ -146,7 +146,7 @@ import { NavigationService } from '../../services/navigation.service';
   `,
   styleUrls: ['./footer.component.css']
 })
-export class FooterComponent implements OnInit {
+export class FooterComponent implements OnInit, OnDestroy {
   showBackToTop = false;
 
   constructor(private navigationService: NavigationService) {
