@@ -103,12 +103,14 @@ import { Subscription } from 'rxjs';
 
             <!-- CTA Buttons with animation -->
             <div class="hero-cta opacity-0 transform translate-y-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <button 
-                routerLink="/gallery"
+              <button
+                (click)="navigateToSection('gallery')"
                 class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-8 rounded-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300">
                 Explore Gallery
               </button>
-              <button class="border-2 border-white/50 hover:border-white text-white hover:bg-white hover:text-black font-semibold py-4 px-8 rounded-lg transition-all duration-300">
+              <button
+                (click)="navigateToSection('about')"
+                class="border-2 border-white/50 hover:border-white text-white hover:bg-white hover:text-black font-semibold py-4 px-8 rounded-lg transition-all duration-300">
                 Learn More
               </button>
             </div>
