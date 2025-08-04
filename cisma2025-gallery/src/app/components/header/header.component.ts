@@ -140,8 +140,14 @@ export class HeaderComponent implements OnInit {
     if (this.videoBanner?.nativeElement) {
       this.videoBanner.nativeElement.play().catch(error => {
         console.log('Video autoplay failed:', error);
+        this.isVideoLoaded = false;
       });
     }
+  }
+
+  onVideoError() {
+    console.log('Video failed to load, using fallback background');
+    this.isVideoLoaded = false;
   }
 
   toggleMobileMenu() {
